@@ -37,6 +37,7 @@ use calx_core::tools::Toolbox;
 use clap::{Parser, Subcommand};
 use marginalia::one_line;
 
+const BOLD: &str = "\x1b[1m";
 const DIM: &str = "\x1b[2m";
 const RED: &str = palette::ansi::BRICK;
 const RESET: &str = "\x1b[0m";
@@ -188,6 +189,8 @@ enum Command {
         #[arg(long, value_name = "WORDS")]
         search: Option<String>,
     },
+    /// List the extensions in ~/.calx/extensions: tools written in Python.
+    Extensions,
     /// List the approvals saved with `p` at an approval prompt.
     Rules {
         /// Remove rule N, as numbered in the list.
@@ -206,6 +209,7 @@ async fn main() -> Result<()> {
         Some(Command::Key(command)) => key(command),
         Some(Command::Gateway(command)) => gateway(command).await,
         Some(Command::Rules { forget }) => rules(forget),
+        Some(Command::Extensions) => list_extensions(),
         Some(Command::Memory { forget, search }) => memory(forget, search),
         None => chat(&cli).await,
     }
@@ -574,6 +578,51 @@ fn rules(forget: Option<usize>) -> Result<()> {
     Ok(())
 }
 
+fn list_extensions() -> Result<()> {
+    let dir = calx_core::extensions::dir()?;
+    let found = calx_core::extensions::scan(&dir);
+    if found.is_empty() {
+        println!(
+            "No extensions. Put a Python script with a [tool.calx] table in {}.",
+            dir.display()
+        );
+        return Ok(());
+    }
+    for f in &found {
+        let file = f.path.file_name().unwrap_or_default().to_string_lossy();
+        match &f.manifest {
+            Ok(m) => {
+                let e = m.exposure();
+                let legs: Vec<&str> = [
+                    (e.private, "private"),
+                    (e.untrusted, "untrusted"),
+                    (e.egress, "egress"),
+                ]
+                .into_iter()
+                .filter_map(|(on, leg)| on.then_some(leg))
+                .collect();
+                let ask = if m.ask {
+                    "asks first"
+                } else {
+                    "runs without asking"
+                };
+                let legs = if legs.is_empty() {
+                    "none".to_string()
+                } else {
+                    legs.join(", ")
+                };
+                println!(
+                    "{BOLD}{}{RESET}  {DIM}{file} · {ask} · opens: {legs}{RESET}",
+                    m.name
+                );
+            }
+            Err(e) => println!("{RED}{file}{RESET}  {DIM}not loaded: {e:#}{RESET}"),
+        }
+    }
+    println!("\n{DIM}From {}.{RESET}", dir.display());
+    Ok(())
+}
+
 fn list_sessions() -> Result<()> {
     let sessions = Sessions::open()?.list(20)?;
     if sessions.is_empty() {
@@ -645,6 +694,13 @@ async fn chat(cli: &Cli) -> Result<()> {
     let memories = sessions.prompt_memories(Some(&project))?;
     let mut toolbox = Toolbox::builtin(env.clone());
     toolbox.extend(calx_core::memory::tools(&session_id, &project));
+    let taken: Vec<&str> = toolbox.specs().iter().map(|s| s.name).collect();
+    let (extensions, warnings) =
+        calx_core::extensions::load(&calx_core::extensions::dir()?, env.clone(), &taken);
+    for warning in warnings {
+        eprintln!("{RED}warning:{RESET} {warning}");
+    }
+    toolbox.extend(extensions);
     let mut agent = Agent {
         client,
         system: system_prompt(env.as_ref(), memories),

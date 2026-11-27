@@ -27,6 +27,10 @@ never pip. It must run on Windows, macOS, and Linux.
 - `crates/calx-core/src/approvals.rs`: saved per-project approval rules, kept in
   the calx home, never in a project. Keep them narrow; a rule that matches a
   command must reject shell syntax.
+- `crates/calx-core/src/extensions.rs`: tools written as Python scripts in
+  `~/.calx/extensions`, described by a `[tool.calx]` table in their uv inline
+  metadata and run with `uv run` through `Environment::run_program`. Never load
+  them from a project. `extensions/` holds examples.
 - `crates/calx-core/src/store.rs`: secrets, encrypted with a key in the OS keychain.
 - `crates/calx-core/src/session.rs`: sessions in SQLite (`sessions.db`), an
   append-only list of items per session numbered from 1. Never rewrite saved

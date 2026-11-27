@@ -32,6 +32,15 @@ pub trait Environment: Send + Sync {
     fn write_file(&self, path: &str, contents: &str) -> Result<()>;
     /// Runs a shell command with stdin closed, stopping it after `timeout`.
     fn exec(&self, command: &str, timeout: Duration) -> Result<ExecOutput>;
+    /// Runs `program` with `args` directly, not through a shell, in the
+    /// working directory, writing `input` to its stdin. Stops it after `timeout`.
+    fn run_program(
+        &self,
+        program: &str,
+        args: &[&str],
+        input: &str,
+        timeout: Duration,
+    ) -> Result<ExecOutput>;
     /// Files under `path` (a directory or one file), sorted, at most `max`.
     /// Skips hidden files and what `.gitignore` and `.ignore` files exclude;
     /// `glob`, such as `*.rs`, keeps only matching files.
@@ -243,7 +252,22 @@ impl Environment for LocalEnvironment {
         for var in HIDDEN_VARS {
             cmd.env_remove(var);
         }
-        run(cmd, self.shell.name(), timeout)
+        run(cmd, self.shell.name(), None, timeout)
+    }
+
+    fn run_program(
+        &self,
+        program: &str,
+        args: &[&str],
+        input: &str,
+        timeout: Duration,
+    ) -> Result<ExecOutput> {
+        let mut cmd = Command::new(program);
+        cmd.args(args).current_dir(&self.cwd);
+        for var in HIDDEN_VARS {
+            cmd.env_remove(var);
+        }
+        run(cmd, program, Some(input.as_bytes().to_vec()), timeout)
     }
 
     fn find(&self, path: &str, glob: Option<&str>, max: usize) -> Result<Found<String>> {
@@ -304,13 +328,32 @@ impl Environment for LocalEnvironment {
     }
 }
 
-fn run(mut command: Command, shell_name: &str, timeout: Duration) -> Result<ExecOutput> {
+/// Runs `command`, writing `input` to its stdin, or with stdin closed.
+fn run(
+    mut command: Command,
+    name: &str,
+    input: Option<Vec<u8>>,
+    timeout: Duration,
+) -> Result<ExecOutput> {
+    let stdin = if input.is_some() {
+        Stdio::piped()
+    } else {
+        Stdio::null()
+    };
     let mut child = command
-        .stdin(Stdio::null())
+        .stdin(stdin)
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .with_context(|| format!("could not start {shell_name}"))?;
+        .with_context(|| format!("could not start {name}"))?;
+    // Written from a thread, so a program that prints before it reads all of
+    // its input cannot deadlock against us; dropping the pipe closes it.
+    if let (Some(input), Some(mut pipe)) = (input, child.stdin.take()) {
+        std::thread::spawn(move || {
+            use std::io::Write as _;
+            let _ = pipe.write_all(&input);
+        });
+    }
 
     // Both pipes feed one buffer, so stdout and stderr stay roughly interleaved.
     let output = Arc::new(Mutex::new(Vec::new()));
@@ -550,6 +593,30 @@ mod tests {
             .exec("echo \"[$CALX_AUTH_KEY]\"", Duration::from_secs(30))
             .unwrap();
         assert_eq!(out.output.trim(), "[]");
+    }
+
+    #[test]
+    fn a_program_reads_its_input_without_the_credentials_key() {
+        // SAFETY: no other test reads or writes this variable.
+        unsafe { std::env::set_var(crate::auth::API_KEY_ENV, "secret-api-key") };
+        let (_, env) = temp_env("program");
+        let Shell::Bash(bash) = Shell::detect() else {
+            return; // no bash to run as a plain program
+        };
+        let script = format!(
+            "read -r line; echo \"$line [${}]\"",
+            crate::auth::API_KEY_ENV
+        );
+        let out = env
+            .run_program(
+                &bash.to_string_lossy(),
+                &["-c", &script],
+                "{\"sql\": 1}\n",
+                Duration::from_secs(30),
+            )
+            .unwrap();
+        assert_eq!(out.output.trim(), "{\"sql\": 1} []");
+        assert_eq!(out.exit, Exit::Code(0));
     }
 
     #[test]

@@ -8,6 +8,7 @@ pub mod auth;
 pub mod chat;
 pub mod compaction;
 pub mod environment;
+pub mod extensions;
 pub mod gateway;
 pub mod memory;
 pub mod message;

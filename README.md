@@ -155,6 +155,25 @@ search). In a conversation: `/remember TEXT`, `/remember-here TEXT`,
 `/forget N`, `/memories`; the panel view has a Memory panel. From the shell:
 `calx memory`, `calx memory --forget N`, `calx memory --search WORDS`.
 
+**Extensions.** A tool can be one Python script in `~/.calx/extensions`. Its
+uv inline metadata (`# /// script`) lists its dependencies, and a
+`[tool.calx]` table there gives the tool's name, description, argument schema,
+which trifecta legs it opens, and whether calx asks before each call (it does
+unless `ask = false`). calx runs it with `uv run --script` in the working
+directory, sends the arguments as JSON on stdin, and gives the model what it
+prints. Extensions load only from your calx home, never from a project, so a
+cloned repository cannot add a tool. `calx extensions` lists them and says why
+any did not load. The example, [`extensions/duckdb_query.py`](extensions/duckdb_query.py),
+runs read-only DuckDB SQL over CSV, Parquet, and JSON files in the working
+directory; DuckDB's sandbox blocks other paths, URLs, and writes. To use it:
+
+```sh
+mkdir -p ~/.calx/extensions
+cp extensions/duckdb_query.py ~/.calx/extensions/
+```
+
+Its first call downloads DuckDB into uv's cache, so it takes a few seconds.
+
 **Compaction.** Once the context reaches 200k tokens (`--compact-at`), calx
 pauses the turn and shows the model a numbered index of the conversation. The
 model answers with a plan: *trim* tool outputs down to what it still needs, and
@@ -222,7 +241,6 @@ the Keychain to ask once after each update whether calx may use its key.
 ## Roadmap
 
 1. Fit the gateway sign-in to the real work gateway once its details are known.
-2. Extensions written in Python.
 
 Longer-term ideas, such as where tools run and codemode, are in
 [BACKLOG.md](BACKLOG.md).
