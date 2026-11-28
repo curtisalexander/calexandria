@@ -1,0 +1,501 @@
+order_id,order_date,region,city,rep,channel,product,units,unit_price,discount,returned
+SO-00001,2026-11-24,East,Boston,Grace,online,Widget,4,12.05,0.1,true
+SO-00002,2026-02-17,West,Portland,Dev,retail,Widget,9,12.12,0.1,false
+SO-00003,2026-05-23,East,Boston,Ben,online,Doohickey,7,39.35,0,false
+SO-00004,2026-07-03,South,Atlanta,Femi,wholesale,Gizmo,8,9.16,0.1,false
+SO-00005,2026-02-05,East,New York,Hiro,retail,Gizmo,2,9.06,0.05,false
+SO-00006,2026-07-06,West,San Francisco,Chloe,online,Gadget,5,24.48,0,false
+SO-00007,2026-05-06,West,Seattle,Ana,online,Gadget,9,23.33,0,false
+SO-00008,2026-07-25,South,Atlanta,Chloe,wholesale,Widget,10,12.14,0.15,false
+SO-00009,2026-05-07,South,Miami,Hiro,online,Gizmo,10,8.66,0,false
+SO-00010,2026-01-25,East,New York,Elena,online,Widget,7,12.62,0.1,false
+SO-00011,2026-01-06,East,New York,Chloe,retail,Gizmo,5,8.99,0,false
+SO-00012,2026-05-15,West,Seattle,Femi,online,Gizmo,5,9.05,0,false
+SO-00013,2026-10-04,East,Philadelphia,Ben,online,Gizmo,4,9.13,0,false
+SO-00014,2026-09-06,East,Boston,Elena,retail,Sprocket,3,4.09,0.1,false
+SO-00015,2026-11-07,Midwest,Minneapolis,Ben,wholesale,Sprocket,6,4.21,0.1,false
+SO-00016,2026-02-02,South,Austin,Dev,retail,Widget,10,12.15,0.15,false
+SO-00017,2026-01-17,South,Miami,Hiro,online,Widget,8,12.14,0.1,false
+SO-00018,2026-08-31,Midwest,Chicago,Ben,online,Widget,7,12.32,0.15,false
+SO-00019,2026-06-23,East,Boston,Ben,online,Widget,8,12.05,0.05,false
+SO-00020,2026-10-09,East,New York,Dev,wholesale,Widget,2,13.03,0.05,false
+SO-00021,2026-01-31,West,San Francisco,Hiro,wholesale,Gadget,25,23.48,0.15,false
+SO-00022,2026-06-01,West,San Francisco,Hiro,retail,Sprocket,9,4.06,0,false
+SO-00023,2026-09-29,West,Portland,Ben,retail,Widget,3,11.96,0,false
+SO-00024,2026-10-19,West,Portland,Dev,online,Gizmo,6,8.68,0,false
+SO-00025,2026-06-10,West,Seattle,Hiro,online,Widget,5,12.45,0,false
+SO-00026,2026-10-16,East,New York,Elena,online,Widget,7,12.04,0,false
+SO-00027,2026-10-06,South,Austin,Chloe,wholesale,Gizmo,13,8.9,0.15,false
+SO-00028,2026-02-24,West,San Francisco,Hiro,retail,Widget,6,12.13,0,false
+SO-00029,2026-01-27,East,Boston,Hiro,wholesale,Gizmo,1,8.6,0,false
+SO-00030,2026-08-07,East,New York,Chloe,wholesale,Widget,3,12.92,0,true
+SO-00031,2026-07-06,East,New York,Chloe,online,Sprocket,4,4.32,0.1,false
+SO-00032,2026-05-02,West,San Francisco,Dev,wholesale,Sprocket,7,4.11,0.05,false
+SO-00033,2026-02-25,Midwest,Chicago,Dev,wholesale,Sprocket,4,4.38,0,true
+SO-00034,2026-04-09,Midwest,Minneapolis,Ana,wholesale,Gadget,5,24.34,0.1,false
+SO-00035,2026-05-14,West,Portland,Ben,wholesale,Gizmo,1,8.83,0,false
+SO-00036,2026-10-23,West,San Francisco,Dev,retail,Widget,5,12.52,0.15,false
+SO-00037,2026-02-05,South,Miami,Grace,retail,Gizmo,2,8.94,0,false
+SO-00038,2026-06-01,West,San Francisco,Elena,retail,Widget,7,12.72,0.1,false
+SO-00039,2026-01-01,South,Atlanta,Dev,online,Widget,10,12.63,0.05,false
+SO-00040,2026-03-28,East,Philadelphia,Elena,retail,Widget,10,12.29,0,false
+SO-00041,2026-04-12,West,Portland,Dev,online,Widget,8,12.64,0.05,false
+SO-00042,2026-07-16,Midwest,Minneapolis,Dev,online,Gadget,1,24.94,0,false
+SO-00043,2026-09-23,Midwest,Kansas City,Femi,online,Widget,2,12.45,0.15,false
+SO-00044,2026-08-15,Midwest,Chicago,Elena,retail,Doohickey,3,40.96,0,false
+SO-00045,2026-09-24,Midwest,Minneapolis,Ben,online,Gizmo,2,8.94,0,false
+SO-00046,2026-04-29,Midwest,Minneapolis,Ana,retail,Gizmo,2,8.68,0.05,false
+SO-00047,2026-08-04,Midwest,Minneapolis,Ana,retail,Sprocket,1,4.4,0.05,false
+SO-00048,2026-06-02,Midwest,Chicago,Grace,wholesale,Sprocket,7,4.24,0.05,false
+SO-00049,2026-07-27,West,Seattle,Ben,wholesale,Doohickey,10,41.62,0.15,false
+SO-00050,2026-03-11,Midwest,Minneapolis,Grace,online,Widget,6,12.14,0.05,false
+SO-00051,2026-02-11,Midwest,Chicago,Ana,retail,Widget,6,12.16,0.15,false
+SO-00052,2026-04-13,East,New York,Elena,online,Gizmo,8,8.9,0,false
+SO-00053,2026-03-27,East,New York,Grace,online,Doohickey,5,38.42,,false
+SO-00054,2026-04-12,East,Philadelphia,Ben,wholesale,Gizmo,4,8.92,0.15,false
+SO-00055,2026-10-17,East,New York,Hiro,online,Gadget,8,22.97,,false
+SO-00056,2026-07-05,Midwest,Minneapolis,Hiro,online,Gizmo,9,9.16,0.1,false
+SO-00057,2026-10-31,South,Miami,Grace,online,Gadget,5,23.47,0.05,false
+SO-00058,2026-09-11,South,Atlanta,Ana,online,Widget,5,12.3,0.15,false
+SO-00059,2026-04-08,East,Philadelphia,Hiro,online,Widget,9,12.82,0.15,false
+SO-00060,2026-01-09,East,Philadelphia,Femi,online,Widget,4,12.26,0.05,false
+SO-00061,2026-10-09,South,Austin,Chloe,online,Gadget,5,23.4,0,false
+SO-00062,2026-09-05,South,Austin,Femi,wholesale,Gizmo,9,9.17,0,false
+SO-00063,2026-01-08,West,Seattle,Ana,wholesale,Widget,9,12.75,0.05,false
+SO-00064,2026-08-29,Midwest,Chicago,Grace,online,Gadget,1,23.41,0,false
+SO-00065,2026-10-23,East,Philadelphia,Dev,wholesale,Widget,5,13.12,0.05,false
+SO-00066,2026-07-14,Midwest,Chicago,Ben,online,Sprocket,10,4.46,0.1,false
+SO-00067,2026-04-17,West,Portland,Hiro,online,Widget,4,12.09,0,false
+SO-00068,2026-08-29,South,Austin,Elena,online,Widget,5,12.75,0.15,false
+SO-00069,2026-11-17,West,Portland,Elena,retail,Gadget,4,24.98,0,false
+SO-00070,2026-08-28,South,Miami,Femi,wholesale,Gizmo,45,8.7,0.05,false
+SO-00071,2026-01-14,East,Philadelphia,Elena,retail,Widget,10,12.61,,false
+SO-00072,2026-03-31,Midwest,Minneapolis,Ben,online,Gizmo,5,8.47,0.15,false
+SO-00073,2026-07-29,South,Miami,Grace,online,Gadget,3,23.59,0,false
+SO-00074,2026-10-09,East,Philadelphia,Hiro,online,Gadget,9,23.08,0,false
+SO-00075,2026-04-07,South,Austin,Elena,online,Gizmo,8,8.98,0.1,false
+SO-00076,2026-09-06,East,Philadelphia,Grace,retail,Widget,4,12.76,0,false
+SO-00077,2026-02-28,Midwest,Kansas City,Elena,retail,Sprocket,3,4.25,0.1,false
+SO-00078,2026-09-05,Midwest,Chicago,Ben,retail,Widget,7,12.11,0.15,false
+SO-00079,2026-08-01,South,Miami,Hiro,retail,Sprocket,1,4.16,0.1,false
+SO-00080,2026-08-17,Midwest,Kansas City,Dev,retail,Gadget,9,23.71,0,false
+SO-00081,2026-04-30,Midwest,Chicago,Hiro,retail,Widget,7,12.36,0.15,false
+SO-00082,2026-03-06,South,Austin,Grace,wholesale,Sprocket,8,4.26,0.15,false
+SO-00083,2026-03-21,East,Philadelphia,Grace,wholesale,Gadget,30,24.36,0.15,false
+SO-00084,2026-11-17,Midwest,Chicago,Grace,online,Sprocket,4,4.14,0.15,false
+SO-00085,2026-11-21,East,New York,Chloe,retail,Gadget,1,22.91,0,false
+SO-00086,2026-07-30,West,Seattle,Dev,online,Widget,7,12.65,0.1,false
+SO-00087,2026-05-11,Midwest,Chicago,Hiro,online,Widget,8,13.0,0,false
+SO-00088,2026-10-28,South,Atlanta,Ben,online,Gizmo,7,8.71,0.05,false
+SO-00089,2026-10-20,South,Miami,Ana,wholesale,Gizmo,8,9.17,0.1,false
+SO-00090,2026-09-12,South,Miami,Chloe,online,Doohickey,6,38.87,0,false
+SO-00091,2026-11-18,East,New York,Grace,online,Gadget,11,23.68,0,false
+SO-00092,2026-03-09,South,Miami,Femi,wholesale,Gizmo,3,9.11,0,false
+SO-00093,2026-08-28,East,Philadelphia,Ben,wholesale,Widget,7,11.99,0,false
+SO-00094,2026-05-15,Midwest,Minneapolis,Dev,wholesale,Doohickey,2,39.88,0.1,false
+SO-00095,2026-11-22,Midwest,Minneapolis,Ben,online,Sprocket,7,4.09,0,false
+SO-00096,2026-10-03,West,Seattle,Hiro,online,Gadget,10,23.81,0.15,false
+SO-00097,2026-05-24,East,Philadelphia,Femi,online,Gizmo,8,9.14,0,false
+SO-00098,2026-11-27,South,Miami,Ana,online,Widget,5,13.06,0,true
+SO-00099,2026-06-20,West,San Francisco,Dev,retail,Sprocket,4,4.07,0,false
+SO-00100,2026-04-30,South,Austin,Elena,retail,Doohickey,10,38.0,0,false
+SO-00101,2026-02-26,East,New York,Ana,online,Widget,4,12.61,,false
+SO-00102,2026-08-04,East,Boston,Ana,online,Gizmo,6,8.76,0.1,false
+SO-00103,2026-09-24,South,Atlanta,Hiro,wholesale,Gadget,5,24.83,0,false
+SO-00104,2026-02-11,South,Atlanta,Grace,online,Gizmo,5,8.86,0.15,false
+SO-00105,2026-09-29,South,Miami,Dev,retail,Gadget,2,24.7,0.15,false
+SO-00106,2026-04-27,Midwest,Kansas City,Elena,online,Gadget,7,24.55,0,false
+SO-00107,2026-03-20,Midwest,Kansas City,Ana,wholesale,Widget,10,12.0,0,false
+SO-00108,2026-10-15,South,Atlanta,Femi,online,Gizmo,7,9.07,0.1,false
+SO-00109,2026-09-17,West,Portland,Dev,online,Widget,2,12.31,0,false
+SO-00110,2026-10-15,East,New York,Femi,retail,Gizmo,7,8.34,0,true
+SO-00111,2026-03-15,Midwest,Minneapolis,Hiro,retail,Widget,1,11.99,0.05,false
+SO-00112,2026-07-09,South,Austin,Ana,retail,Gizmo,10,8.83,0,false
+SO-00113,2026-05-20,Midwest,Chicago,Femi,online,Gizmo,8,8.67,0.1,false
+SO-00114,2026-05-26,Midwest,Chicago,Elena,online,Gizmo,4,8.66,0,false
+SO-00115,2026-03-12,South,Miami,Dev,online,Widget,8,12.81,0.05,false
+SO-00116,2026-07-01,East,Philadelphia,Grace,retail,Gadget,7,22.84,0,false
+SO-00117,2026-11-24,Midwest,Minneapolis,Ben,online,Widget,10,12.09,0.15,false
+SO-00118,2026-02-24,West,Seattle,Femi,online,Gadget,2,23.75,0,false
+SO-00119,2026-02-09,East,Boston,Dev,online,Gizmo,6,8.62,0.15,false
+SO-00120,2026-05-12,West,Portland,Hiro,online,Widget,2,12.1,0.05,false
+SO-00121,2026-10-17,South,Atlanta,Ana,retail,Sprocket,6,4.22,0,false
+SO-00122,2026-02-07,South,Miami,Grace,online,Gadget,6,24.8,0,false
+SO-00123,2026-10-11,East,New York,Ben,wholesale,Gadget,8,24.25,0,false
+SO-00124,2026-06-25,East,Philadelphia,Chloe,online,Gizmo,4,8.93,0.1,false
+SO-00125,2026-05-25,Midwest,Chicago,Femi,online,Gadget,10,22.93,0,false
+SO-00126,2026-07-17,South,Atlanta,Elena,wholesale,Widget,10,12.29,0,false
+SO-00127,2026-07-20,West,San Francisco,Ben,wholesale,Gizmo,25,8.88,0,false
+SO-00128,2026-08-05,South,Austin,Chloe,online,Widget,4,12.3,0,false
+SO-00129,2026-06-01,East,Boston,Grace,retail,Gizmo,9,8.35,0.1,false
+SO-00130,2026-04-03,West,San Francisco,Elena,online,Gizmo,6,8.9,0.05,false
+SO-00131,2026-08-18,West,San Francisco,Hiro,online,Gizmo,8,9.1,0.15,false
+SO-00132,2026-05-25,Midwest,Minneapolis,Ana,online,Gizmo,3,9.03,0,false
+SO-00133,2026-07-10,East,New York,Chloe,retail,Gizmo,2,8.56,0,false
+SO-00134,2026-02-16,West,Portland,Ben,wholesale,Doohickey,5,38.2,0,false
+SO-00135,2026-01-15,South,Miami,Chloe,wholesale,Sprocket,6,4.1,0.05,false
+SO-00136,2026-08-29,Midwest,Kansas City,Grace,wholesale,Gizmo,1,8.5,0.15,false
+SO-00137,2026-05-28,West,Seattle,Hiro,online,Gadget,7,24.33,0,false
+SO-00138,2026-01-09,West,Seattle,Ben,online,Gizmo,1,8.85,0.05,false
+SO-00139,2026-07-04,East,Boston,Grace,retail,Sprocket,9,4.27,0.05,false
+SO-00140,2026-05-10,East,Philadelphia,Femi,online,Gadget,4,24.56,0.1,false
+SO-00141,2026-06-30,South,Austin,Ben,online,Doohickey,8,41.91,0,false
+SO-00142,2026-08-23,East,Philadelphia,Grace,online,Widget,4,12.98,0,false
+SO-00143,2026-10-06,Midwest,Minneapolis,Ben,retail,Widget,4,12.23,0,false
+SO-00144,2026-08-12,Midwest,Minneapolis,Elena,wholesale,Gizmo,7,9.16,0.05,false
+SO-00145,2026-08-06,East,New York,Elena,wholesale,Gadget,3,23.57,0.15,false
+SO-00146,2026-08-07,West,Portland,Elena,online,Gizmo,1,8.95,0.1,false
+SO-00147,2026-01-30,East,Boston,Hiro,online,Gizmo,9,9.01,0,true
+SO-00148,2026-02-04,West,Seattle,Hiro,online,Doohickey,7,41.79,,false
+SO-00149,2026-07-10,Midwest,Chicago,Ben,retail,Doohickey,9,39.46,0,true
+SO-00150,2026-04-06,Midwest,Kansas City,Elena,wholesale,Gizmo,2,8.99,0,false
+SO-00151,2026-09-09,West,San Francisco,Femi,wholesale,Widget,8,13.0,0,false
+SO-00152,2026-02-03,South,Austin,Dev,wholesale,Sprocket,3,4.25,0,false
+SO-00153,2026-01-14,South,Atlanta,Grace,online,Gizmo,9,8.43,0,false
+SO-00154,2026-09-03,Midwest,Minneapolis,Femi,wholesale,Doohickey,2,41.88,0.05,false
+SO-00155,2026-10-10,West,Seattle,Elena,online,Doohickey,9,41.63,0.1,false
+SO-00156,2026-06-15,West,Portland,Chloe,wholesale,Gadget,5,23.4,0.1,false
+SO-00157,2026-11-11,East,New York,Ana,online,Gizmo,14,8.45,0.1,false
+SO-00158,2026-01-15,East,New York,Ana,retail,Widget,10,12.21,0.1,false
+SO-00159,2026-11-18,South,Miami,Ana,online,Gizmo,7,9.02,0,false
+SO-00160,2026-08-01,Midwest,Minneapolis,Grace,online,Gadget,3,23.55,0.15,false
+SO-00161,2026-07-09,East,New York,Grace,online,Gadget,5,23.88,0,false
+SO-00162,2026-08-03,West,Portland,Hiro,wholesale,Sprocket,6,4.12,0.1,false
+SO-00163,2026-09-12,East,Boston,Ana,online,Widget,8,13.08,0,false
+SO-00164,2026-11-02,Midwest,Minneapolis,Ana,online,Widget,4,12.41,0.05,false
+SO-00165,2026-10-19,West,San Francisco,Ben,online,Gadget,11,24.01,0.1,false
+SO-00166,2026-02-19,Midwest,Minneapolis,Ana,wholesale,Gadget,9,24.61,0.1,true
+SO-00167,2026-03-12,South,Miami,Femi,retail,Doohickey,3,40.41,0,false
+SO-00168,2026-11-12,South,Atlanta,Femi,retail,Gizmo,13,8.78,0,false
+SO-00169,2026-08-02,South,Miami,Dev,retail,Doohickey,1,40.38,0.15,false
+SO-00170,2026-10-26,Midwest,Chicago,Ana,retail,Widget,13,12.84,0.15,false
+SO-00171,2026-02-26,West,San Francisco,Hiro,online,Widget,3,12.39,0.1,false
+SO-00172,2026-02-01,West,Portland,Femi,retail,Gizmo,8,8.77,0,false
+SO-00173,2026-11-26,South,Atlanta,Dev,online,Gizmo,6,8.56,0,false
+SO-00174,2026-09-08,South,Atlanta,Grace,retail,Gadget,5,23.49,0.1,false
+SO-00175,2026-03-16,South,Atlanta,Dev,wholesale,Widget,2,13.03,0.15,false
+SO-00176,2026-10-03,South,Miami,Dev,retail,Sprocket,7,4.08,0,false
+SO-00177,2026-01-27,East,Boston,Grace,retail,Gadget,2,24.43,0.1,false
+SO-00178,2026-09-01,Midwest,Kansas City,Dev,retail,Gizmo,5,8.59,0,false
+SO-00179,2026-01-20,West,Portland,Ana,wholesale,Gadget,5,24.69,0.15,true
+SO-00180,2026-10-18,East,Philadelphia,Hiro,online,Sprocket,12,4.46,0,false
+SO-00181,2026-02-27,South,Atlanta,Elena,online,Widget,5,12.77,,false
+SO-00182,2026-04-09,West,Portland,Ben,retail,Gizmo,7,9.04,0,false
+SO-00183,2026-03-13,Midwest,Minneapolis,Elena,online,Gadget,5,23.72,0,false
+SO-00184,2026-10-21,East,New York,Elena,online,Widget,4,11.95,0,false
+SO-00185,2026-11-24,South,Atlanta,Grace,online,Gadget,6,23.95,0.1,false
+SO-00186,2026-08-30,West,San Francisco,Femi,retail,Doohickey,10,41.48,0.05,false
+SO-00187,2026-10-16,East,Philadelphia,Hiro,retail,Widget,13,12.13,0,false
+SO-00188,2026-04-16,Midwest,Kansas City,Ana,retail,Widget,1,12.44,0.05,false
+SO-00189,2026-06-07,East,Philadelphia,Ana,wholesale,Gadget,4,22.91,0,false
+SO-00190,2026-02-05,Midwest,Minneapolis,Femi,online,Widget,3,12.83,0.15,false
+SO-00191,2026-07-15,Midwest,Chicago,Femi,wholesale,Sprocket,7,4.33,0.1,false
+SO-00192,2026-10-03,Midwest,Kansas City,Grace,retail,Gizmo,4,9.04,0.05,false
+SO-00193,2026-04-28,West,Seattle,Grace,online,Gadget,4,25.05,0,false
+SO-00194,2026-01-09,West,Seattle,Ana,online,Widget,1,12.43,0,false
+SO-00195,2026-04-30,West,San Francisco,Femi,retail,Doohickey,3,40.01,0.15,false
+SO-00196,2026-06-14,West,San Francisco,Chloe,online,Gadget,9,23.33,0,false
+SO-00197,2026-08-07,Midwest,Minneapolis,Chloe,online,Widget,7,12.86,0.05,false
+SO-00198,2026-04-05,Midwest,Minneapolis,Grace,online,Widget,3,12.88,0.1,false
+SO-00199,2026-03-10,Midwest,Kansas City,Dev,online,Widget,2,13.03,0,true
+SO-00200,2026-07-13,East,Boston,Femi,online,Sprocket,10,4.35,0.05,false
+SO-00201,2026-01-08,West,Seattle,Grace,wholesale,Sprocket,10,4.43,0.15,false
+SO-00202,2026-10-10,South,Atlanta,Hiro,online,Doohickey,11,40.58,0.1,false
+SO-00203,2026-08-29,South,Austin,Ana,online,Sprocket,7,4.06,0.15,false
+SO-00204,2026-10-27,Midwest,Kansas City,Femi,online,Widget,5,12.35,0.15,false
+SO-00205,2026-09-08,Midwest,Chicago,Ana,retail,Gadget,6,23.21,0.05,false
+SO-00206,2026-02-08,East,Philadelphia,Hiro,online,Doohickey,4,38.26,0,false
+SO-00207,2026-11-13,Midwest,Kansas City,Elena,online,Gizmo,9,8.8,,false
+SO-00208,2026-05-27,East,Boston,Chloe,retail,Gizmo,7,9.02,0,false
+SO-00209,2026-11-14,South,Miami,Dev,online,Doohickey,10,38.31,0,false
+SO-00210,2026-02-11,East,Boston,Ben,online,Widget,9,12.47,0.15,false
+SO-00211,2026-08-11,South,Miami,Hiro,wholesale,Gizmo,2,8.51,0.15,false
+SO-00212,2026-02-08,South,Austin,Chloe,retail,Sprocket,1,4.11,0,false
+SO-00213,2026-07-23,East,New York,Grace,retail,Widget,10,12.92,0.1,false
+SO-00214,2026-03-13,East,Philadelphia,Grace,wholesale,Gizmo,1,8.69,0,false
+SO-00215,2026-06-17,East,New York,Chloe,retail,Gizmo,8,8.74,0.05,false
+SO-00216,2026-07-14,East,New York,Chloe,online,Doohickey,4,40.84,0,false
+SO-00217,2026-06-12,South,Austin,Ben,online,Widget,5,12.43,0,false
+SO-00218,2026-08-18,Midwest,Minneapolis,Ana,online,Widget,9,11.99,0,false
+SO-00219,2026-07-18,East,Boston,Chloe,retail,Gizmo,4,8.81,0.05,false
+SO-00220,2026-05-18,Midwest,Minneapolis,Elena,online,Widget,5,12.4,0,false
+SO-00221,2026-11-17,Midwest,Kansas City,Grace,online,Gizmo,2,8.43,0,false
+SO-00222,2026-06-18,Midwest,Chicago,Hiro,wholesale,Gadget,10,23.52,0.15,false
+SO-00223,2026-07-23,South,Atlanta,Elena,retail,Widget,8,13.08,0,false
+SO-00224,2026-07-21,South,Austin,Hiro,retail,Widget,10,13.12,0.1,false
+SO-00225,2026-04-18,Midwest,Chicago,Elena,wholesale,Doohickey,10,40.68,0,false
+SO-00226,2026-08-05,Midwest,Minneapolis,Ana,wholesale,Widget,40,12.54,0.15,false
+SO-00227,2026-07-04,East,Philadelphia,Grace,online,Widget,6,12.08,0.1,false
+SO-00228,2026-06-19,Midwest,Kansas City,Dev,online,Widget,4,12.51,0.1,false
+SO-00229,2026-07-20,Midwest,Chicago,Elena,retail,Doohickey,9,38.59,0.05,false
+SO-00230,2026-02-13,East,Philadelphia,Hiro,retail,Doohickey,6,39.24,0,false
+SO-00231,2026-02-19,Midwest,Chicago,Femi,online,Gizmo,2,8.58,0,false
+SO-00232,2026-03-26,West,Portland,Chloe,retail,Gizmo,6,8.8,0,false
+SO-00233,2026-08-10,Midwest,Kansas City,Dev,retail,Widget,4,12.44,0,false
+SO-00234,2026-02-02,East,Philadelphia,Hiro,retail,Doohickey,6,39.29,0,false
+SO-00235,2026-11-24,South,Austin,Elena,retail,Gizmo,12,8.41,0.1,false
+SO-00236,2026-10-30,East,Philadelphia,Grace,online,Gizmo,5,8.58,0,false
+SO-00237,2026-03-12,Midwest,Kansas City,Chloe,online,Gadget,9,24.46,0,false
+SO-00238,2026-03-13,West,Seattle,Dev,online,Gadget,1,24.88,0.05,false
+SO-00239,2026-10-15,Midwest,Minneapolis,Ana,online,Gadget,8,23.97,0,false
+SO-00240,2026-10-03,South,Miami,Femi,online,Widget,8,12.56,0,false
+SO-00241,2026-01-22,Midwest,Minneapolis,Femi,wholesale,Gizmo,2,8.57,0.05,false
+SO-00242,2026-02-14,Midwest,Minneapolis,Grace,online,Sprocket,4,4.13,0.15,false
+SO-00243,2026-03-13,West,Portland,Elena,wholesale,Doohickey,10,40.12,0,false
+SO-00244,2026-05-17,East,Boston,Chloe,retail,Widget,7,13.02,0.15,false
+SO-00245,2026-06-14,West,Portland,Grace,retail,Doohickey,8,38.56,0.15,false
+SO-00246,2026-11-21,East,Philadelphia,Ben,retail,Gadget,9,23.89,0,false
+SO-00247,2026-08-23,South,Atlanta,Elena,retail,Sprocket,7,4.13,0,false
+SO-00248,2026-05-26,South,Austin,Ben,online,Gizmo,8,9.0,0,false
+SO-00249,2026-08-24,East,Philadelphia,Chloe,wholesale,Widget,40,11.88,0,false
+SO-00250,2026-06-04,West,Seattle,Ana,wholesale,Sprocket,2,4.14,0.15,false
+SO-00251,2026-06-06,West,San Francisco,Dev,online,Gadget,2,22.8,0,false
+SO-00252,2026-08-16,East,New York,Ben,online,Widget,2,13.11,0,false
+SO-00253,2026-02-15,East,Philadelphia,Chloe,online,Widget,5,12.05,0,false
+SO-00254,2026-10-16,East,Philadelphia,Hiro,online,Gizmo,7,8.94,0.1,false
+SO-00255,2026-02-14,East,Boston,Elena,online,Widget,7,12.31,0,false
+SO-00256,2026-05-08,South,Miami,Grace,retail,Doohickey,5,38.81,0,false
+SO-00257,2026-01-28,West,Portland,Femi,online,Gadget,8,24.33,0,false
+SO-00258,2026-10-19,Midwest,Chicago,Ana,retail,Gadget,8,25.09,,false
+SO-00259,2026-01-21,East,New York,Grace,online,Sprocket,5,4.3,0.05,false
+SO-00260,2026-10-02,West,San Francisco,Ben,online,Widget,10,13.03,0.05,false
+SO-00261,2026-08-12,West,Portland,Chloe,online,Widget,7,12.02,0,false
+SO-00262,2026-03-12,East,Philadelphia,Ben,wholesale,Widget,9,12.08,0,false
+SO-00263,2026-01-16,South,Austin,Hiro,online,Doohickey,2,39.04,0.15,false
+SO-00264,2026-07-04,East,Philadelphia,Ben,retail,Gadget,6,23.18,0.1,false
+SO-00265,2026-09-18,East,Boston,Ana,wholesale,Widget,4,12.46,0,false
+SO-00266,2026-08-03,West,Seattle,Ana,online,Gadget,6,23.45,0,false
+SO-00267,2026-09-22,East,New York,Ben,online,Sprocket,8,4.41,0,false
+SO-00268,2026-01-05,South,Miami,Hiro,retail,Widget,5,12.8,0,false
+SO-00269,2026-04-11,West,Seattle,Femi,wholesale,Widget,1,12.55,0.15,true
+SO-00270,2026-07-12,South,Miami,Elena,retail,Widget,4,12.4,0,false
+SO-00271,2026-04-29,Midwest,Minneapolis,Ben,online,Gizmo,2,8.82,0.15,false
+SO-00272,2026-02-01,Midwest,Kansas City,Femi,online,Gizmo,5,8.54,0.05,false
+SO-00273,2026-05-20,West,Portland,Femi,online,Widget,10,12.01,0.05,false
+SO-00274,2026-10-02,South,Atlanta,Ana,online,Sprocket,5,4.23,0.15,false
+SO-00275,2026-06-17,West,Portland,Chloe,online,Widget,6,12.37,0,true
+SO-00276,2026-07-27,Midwest,Chicago,Ana,retail,Gizmo,2,8.72,0,false
+SO-00277,2026-04-24,West,Seattle,Ben,online,Widget,2,12.6,0,false
+SO-00278,2026-11-27,Midwest,Minneapolis,Grace,online,Doohickey,9,38.48,0.1,false
+SO-00279,2026-07-15,Midwest,Chicago,Dev,online,Widget,3,12.22,0,false
+SO-00280,2026-09-13,Midwest,Kansas City,Dev,online,Sprocket,2,4.16,0,false
+SO-00281,2026-10-06,East,Philadelphia,Femi,retail,Sprocket,9,4.24,0.1,false
+SO-00282,2026-04-03,East,New York,Dev,online,Gadget,5,22.94,0.1,false
+SO-00283,2026-02-21,West,Portland,Femi,online,Gizmo,1,8.98,0.1,false
+SO-00284,2026-03-30,West,San Francisco,Femi,online,Widget,6,13.02,,false
+SO-00285,2026-10-16,West,Seattle,Dev,online,Gizmo,9,8.79,0,false
+SO-00286,2026-01-11,Midwest,Chicago,Ana,wholesale,Widget,4,12.3,0,false
+SO-00287,2026-03-14,East,Boston,Femi,wholesale,Doohickey,2,40.81,0.1,false
+SO-00288,2026-03-11,West,San Francisco,Femi,online,Gizmo,8,8.88,0.1,false
+SO-00289,2026-10-29,West,Portland,Ana,retail,Gadget,5,23.11,0.1,false
+SO-00290,2026-06-12,West,Portland,Femi,online,Gizmo,8,8.44,0,false
+SO-00291,2026-02-15,South,Miami,Ana,online,Gadget,4,24.46,0,true
+SO-00292,2026-08-13,Midwest,Kansas City,Dev,wholesale,Sprocket,40,4.19,0.05,false
+SO-00293,2026-02-07,East,Boston,Ben,online,Widget,2,11.97,0.05,false
+SO-00294,2026-02-17,South,Austin,Grace,retail,Gizmo,8,8.93,0.15,false
+SO-00295,2026-02-21,South,Miami,Elena,online,Widget,9,12.78,0,false
+SO-00296,2026-02-19,East,Boston,Elena,retail,Gadget,8,23.17,0.05,false
+SO-00297,2026-11-17,Midwest,Minneapolis,Grace,online,Widget,3,12.67,0,false
+SO-00298,2026-05-16,East,Boston,Elena,online,Gizmo,6,9.09,0.05,false
+SO-00299,2026-05-15,West,San Francisco,Femi,retail,Doohickey,3,41.0,0,false
+SO-00300,2026-07-31,West,San Francisco,Dev,wholesale,Gizmo,45,9.16,0.05,false
+SO-00301,2026-02-10,Midwest,Kansas City,Chloe,retail,Sprocket,9,4.28,0.1,false
+SO-00302,2026-08-18,West,Seattle,Grace,online,Sprocket,4,4.38,0.05,false
+SO-00303,2026-11-18,West,Portland,Hiro,online,Doohickey,6,38.34,0,false
+SO-00304,2026-01-07,Midwest,Chicago,Ben,online,Widget,10,12.61,0,false
+SO-00305,2026-10-02,South,Atlanta,Grace,online,Sprocket,11,4.28,,false
+SO-00306,2026-11-08,Midwest,Chicago,Femi,wholesale,Widget,9,11.94,0,false
+SO-00307,2026-06-05,South,Miami,Hiro,online,Widget,2,13.09,0,false
+SO-00308,2026-06-14,South,Miami,Hiro,retail,Gizmo,2,8.48,0.05,false
+SO-00309,2026-07-11,East,Philadelphia,Ana,online,Gizmo,5,8.93,0.1,false
+SO-00310,2026-04-13,East,Philadelphia,Grace,online,Widget,6,12.76,0.05,false
+SO-00311,2026-03-05,East,Philadelphia,Femi,online,Widget,8,12.1,0.1,false
+SO-00312,2026-05-13,East,Boston,Dev,online,Widget,3,12.94,0,false
+SO-00313,2026-05-18,Midwest,Chicago,Dev,wholesale,Gizmo,5,9.11,0.1,false
+SO-00314,2026-06-06,South,Miami,Grace,online,Gadget,6,23.9,0,false
+SO-00315,2026-01-04,South,Atlanta,Elena,retail,Gizmo,5,8.57,0,false
+SO-00316,2026-05-22,South,Miami,Grace,wholesale,Gizmo,5,8.44,0,false
+SO-00317,2026-03-13,East,Philadelphia,Dev,wholesale,Gizmo,25,8.67,0.1,false
+SO-00318,2026-04-24,Midwest,Kansas City,Chloe,retail,Sprocket,9,4.17,0.15,false
+SO-00319,2026-08-30,West,Portland,Ben,retail,Gizmo,9,8.98,0.15,false
+SO-00320,2026-04-25,South,Atlanta,Ana,wholesale,Gadget,6,24.21,0,false
+SO-00321,2026-10-26,East,Boston,Chloe,online,Gadget,5,24.88,0.05,false
+SO-00322,2026-04-13,South,Austin,Hiro,retail,Gadget,8,23.14,0,false
+SO-00323,2026-04-01,South,Austin,Hiro,online,Gizmo,5,8.5,0.1,false
+SO-00324,2026-02-15,West,Seattle,Dev,retail,Gizmo,7,8.69,0,false
+SO-00325,2026-01-08,South,Austin,Femi,retail,Doohickey,1,40.7,0,false
+SO-00326,2026-02-22,Midwest,Minneapolis,Femi,online,Gizmo,2,9.03,0,false
+SO-00327,2026-03-10,South,Austin,Dev,online,Sprocket,4,4.11,0.05,false
+SO-00328,2026-03-09,West,Portland,Elena,retail,Gizmo,3,8.42,0,false
+SO-00329,2026-11-16,East,New York,Hiro,online,Gizmo,2,8.88,0,false
+SO-00330,2026-10-08,South,Miami,Chloe,online,Gadget,1,23.52,0,false
+SO-00331,2026-02-23,East,Philadelphia,Dev,retail,Widget,8,12.12,0,false
+SO-00332,2026-07-29,South,Austin,Ana,retail,Widget,4,12.74,0,false
+SO-00333,2026-02-26,Midwest,Kansas City,Dev,online,Widget,9,11.97,0,false
+SO-00334,2026-06-01,South,Miami,Femi,online,Gadget,3,24.9,0,false
+SO-00335,2026-03-01,East,New York,Elena,wholesale,Sprocket,1,4.32,0,false
+SO-00336,2026-02-17,South,Miami,Hiro,online,Doohickey,7,39.59,0.05,false
+SO-00337,2026-11-29,West,Portland,Hiro,retail,Widget,2,13.1,0.1,false
+SO-00338,2026-07-14,South,Atlanta,Ana,wholesale,Gizmo,15,9.12,0.05,false
+SO-00339,2026-06-10,East,New York,Ben,retail,Gizmo,10,8.95,0.15,false
+SO-00340,2026-05-08,Midwest,Chicago,Ana,retail,Gadget,7,23.16,0.1,false
+SO-00341,2026-03-22,Midwest,Chicago,Dev,wholesale,Sprocket,10,4.17,0,false
+SO-00342,2026-07-13,Midwest,Minneapolis,Femi,online,Doohickey,8,41.19,0.05,false
+SO-00343,2026-09-12,East,Philadelphia,Elena,online,Widget,9,12.56,0.1,false
+SO-00344,2026-10-15,West,Portland,Hiro,online,Gizmo,6,8.63,0.05,false
+SO-00345,2026-07-06,Midwest,Minneapolis,Femi,retail,Widget,4,11.88,0.15,false
+SO-00346,2026-01-24,West,Portland,Dev,wholesale,Gadget,7,23.41,0,false
+SO-00347,2026-04-08,South,Miami,Chloe,online,Widget,10,12.03,0.05,false
+SO-00348,2026-01-03,East,Philadelphia,Chloe,online,Gizmo,10,8.74,0,false
+SO-00349,2026-03-07,East,Philadelphia,Dev,retail,Gadget,6,24.01,0.1,false
+SO-00350,2026-06-25,South,Atlanta,Femi,online,Gadget,7,24.25,0.1,false
+SO-00351,2026-10-11,West,Seattle,Femi,retail,Widget,6,12.73,0.15,false
+SO-00352,2026-06-30,Midwest,Kansas City,Ben,wholesale,Gizmo,7,9.08,0,true
+SO-00353,2026-03-16,East,Boston,Elena,online,Gizmo,3,9.17,0,false
+SO-00354,2026-10-05,East,Philadelphia,Grace,online,Gadget,14,24.88,0.15,false
+SO-00355,2026-05-28,East,New York,Dev,online,Sprocket,6,4.45,0.15,false
+SO-00356,2026-08-15,West,Seattle,Dev,retail,Sprocket,6,4.36,0.1,false
+SO-00357,2026-04-01,East,Philadelphia,Elena,online,Widget,9,12.02,0,false
+SO-00358,2026-10-27,South,Miami,Elena,online,Widget,5,11.92,0.15,false
+SO-00359,2026-10-21,South,Austin,Grace,retail,Widget,10,12.15,0.1,false
+SO-00360,2026-07-26,East,Philadelphia,Hiro,wholesale,Gadget,6,23.67,0.1,false
+SO-00361,2026-11-29,East,Boston,Femi,online,Widget,8,13.01,0,false
+SO-00362,2026-02-28,Midwest,Kansas City,Hiro,retail,Widget,1,13.01,0,false
+SO-00363,2026-06-01,West,San Francisco,Ana,online,Gadget,2,23.2,0.1,false
+SO-00364,2026-04-18,West,Portland,Ben,online,Sprocket,2,4.12,0.15,false
+SO-00365,2026-03-20,East,Philadelphia,Ben,online,Gadget,2,22.98,0,false
+SO-00366,2026-04-27,South,Miami,Ben,online,Gadget,7,23.84,,false
+SO-00367,2026-11-25,East,New York,Ben,retail,Doohickey,6,39.42,0.15,false
+SO-00368,2026-08-13,Midwest,Minneapolis,Elena,retail,Gadget,8,23.18,0.15,false
+SO-00369,2026-03-15,South,Austin,Ana,wholesale,Gizmo,6,8.8,0,false
+SO-00370,2026-07-21,East,Boston,Chloe,retail,Gadget,6,23.31,0.1,false
+SO-00371,2026-11-12,South,Austin,Elena,online,Widget,14,12.94,0.1,false
+SO-00372,2026-05-09,East,Boston,Elena,retail,Widget,6,12.32,0,false
+SO-00373,2026-04-10,South,Atlanta,Femi,online,Gadget,5,24.46,0.1,false
+SO-00374,2026-03-28,East,Philadelphia,Femi,retail,Gadget,7,23.46,0.15,false
+SO-00375,2026-08-25,Midwest,Minneapolis,Chloe,online,Gadget,9,23.06,0,false
+SO-00376,2026-04-11,South,Austin,Grace,retail,Gizmo,2,9.09,0.15,false
+SO-00377,2026-04-19,East,New York,Dev,retail,Gizmo,9,8.73,0,false
+SO-00378,2026-10-29,South,Austin,Chloe,retail,Widget,6,12.37,,false
+SO-00379,2026-03-13,Midwest,Kansas City,Hiro,retail,Widget,10,12.7,0.15,false
+SO-00380,2026-01-21,West,San Francisco,Femi,online,Doohickey,5,39.47,0,false
+SO-00381,2026-08-21,East,Philadelphia,Elena,retail,Widget,2,12.75,0,false
+SO-00382,2026-10-19,West,Seattle,Grace,online,Gadget,10,24.37,0.05,false
+SO-00383,2026-06-26,Midwest,Kansas City,Elena,wholesale,Doohickey,1,39.75,0.1,false
+SO-00384,2026-04-06,West,San Francisco,Ben,retail,Gadget,2,24.39,0,false
+SO-00385,2026-09-03,Midwest,Kansas City,Chloe,online,Widget,7,11.9,0.1,false
+SO-00386,2026-09-20,East,Philadelphia,Ana,online,Sprocket,3,4.15,0.05,false
+SO-00387,2026-05-26,East,Philadelphia,Chloe,retail,Widget,8,12.96,0.05,false
+SO-00388,2026-04-04,South,Atlanta,Chloe,retail,Widget,8,12.62,0.05,false
+SO-00389,2026-04-14,Midwest,Kansas City,Ben,retail,Doohickey,3,39.89,0,false
+SO-00390,2026-03-08,East,Philadelphia,Grace,retail,Sprocket,7,4.26,0,false
+SO-00391,2026-09-04,Midwest,Chicago,Elena,wholesale,Gadget,10,23.82,0,false
+SO-00392,2026-10-06,Midwest,Kansas City,Dev,online,Widget,1,12.6,0.05,false
+SO-00393,2026-06-11,Midwest,Kansas City,Femi,online,Gadget,10,23.41,0.05,false
+SO-00394,2026-07-23,West,Portland,Elena,retail,Gadget,8,23.23,0.05,false
+SO-00395,2026-07-23,West,Seattle,Dev,retail,Sprocket,4,4.23,0,false
+SO-00396,2026-06-23,East,New York,Ben,wholesale,Widget,1,12.9,0.1,false
+SO-00397,2026-04-24,South,Miami,Elena,online,Widget,7,13.04,0.15,false
+SO-00398,2026-11-02,East,Philadelphia,Dev,wholesale,Sprocket,44,4.04,0,false
+SO-00399,2026-01-19,South,Atlanta,Grace,online,Widget,3,11.98,0.05,false
+SO-00400,2026-04-13,East,Philadelphia,Femi,online,Gizmo,2,8.79,0.1,false
+SO-00401,2026-05-22,West,San Francisco,Ben,online,Gizmo,7,8.82,0.05,false
+SO-00402,2026-09-15,South,Atlanta,Hiro,online,Gadget,9,25.1,0.1,false
+SO-00403,2026-10-16,Midwest,Chicago,Elena,retail,Doohickey,12,40.72,0.05,false
+SO-00404,2026-11-21,West,San Francisco,Elena,online,Gizmo,8,8.67,0,false
+SO-00405,2026-02-17,Midwest,Minneapolis,Chloe,wholesale,Gizmo,2,8.73,0.1,false
+SO-00406,2026-04-08,Midwest,Chicago,Femi,online,Gizmo,4,9.08,0,false
+SO-00407,2026-02-24,East,Boston,Hiro,retail,Sprocket,8,4.3,0.1,false
+SO-00408,2026-06-11,Midwest,Minneapolis,Grace,wholesale,Sprocket,10,4.25,0.1,false
+SO-00409,2026-10-23,West,San Francisco,Chloe,retail,Widget,8,13.05,0.05,false
+SO-00410,2026-03-03,Midwest,Kansas City,Elena,online,Gadget,4,23.71,0,false
+SO-00411,2026-05-15,West,San Francisco,Femi,wholesale,Widget,6,12.1,0.05,false
+SO-00412,2026-07-25,South,Atlanta,Dev,retail,Gadget,10,24.45,0.15,false
+SO-00413,2026-07-15,West,Seattle,Femi,wholesale,Widget,15,12.88,0.05,false
+SO-00414,2026-06-03,South,Atlanta,Hiro,retail,Gizmo,7,8.4,0,false
+SO-00415,2026-02-19,Midwest,Minneapolis,Ana,online,Gizmo,6,8.8,0,false
+SO-00416,2026-06-29,West,Portland,Hiro,retail,Gizmo,9,8.47,0,false
+SO-00417,2026-08-17,East,New York,Grace,online,Gadget,3,24.88,0,false
+SO-00418,2026-02-06,East,Philadelphia,Grace,online,Widget,6,12.69,0.1,false
+SO-00419,2026-08-16,South,Austin,Dev,retail,Gizmo,8,8.67,0,false
+SO-00420,2026-02-10,West,Seattle,Grace,online,Widget,2,13.05,0,false
+SO-00421,2026-02-12,East,New York,Chloe,online,Widget,7,12.26,0,false
+SO-00422,2026-03-29,East,New York,Hiro,online,Widget,6,12.96,0.1,false
+SO-00423,2026-10-04,West,Portland,Dev,online,Gizmo,14,8.69,0,false
+SO-00424,2026-08-15,South,Atlanta,Elena,online,Gadget,5,22.83,0,false
+SO-00425,2026-01-05,Midwest,Chicago,Ana,online,Sprocket,1,4.36,0.1,false
+SO-00426,2026-04-07,Midwest,Minneapolis,Dev,online,Sprocket,4,4.11,0.05,false
+SO-00427,2026-08-05,West,San Francisco,Elena,retail,Gizmo,10,9.02,0,false
+SO-00428,2026-02-05,West,Portland,Dev,online,Widget,8,12.65,0.1,false
+SO-00429,2026-03-19,East,Philadelphia,Ana,online,Sprocket,2,4.16,0.05,false
+SO-00430,2026-03-19,East,New York,Ana,online,Gadget,5,24.69,0,false
+SO-00431,2026-03-16,East,New York,Ana,online,Widget,9,12.46,0,false
+SO-00432,2026-05-08,Midwest,Kansas City,Dev,online,Doohickey,1,38.79,0,false
+SO-00433,2026-06-09,South,Atlanta,Dev,retail,Widget,9,12.53,0.15,false
+SO-00434,2026-01-27,West,San Francisco,Ben,online,Sprocket,7,4.18,0,false
+SO-00435,2026-05-05,East,Boston,Chloe,retail,Sprocket,8,4.33,0,false
+SO-00436,2026-11-13,South,Austin,Hiro,wholesale,Sprocket,2,4.19,0,false
+SO-00437,2026-10-13,South,Atlanta,Ana,online,Doohickey,7,38.08,0,false
+SO-00438,2026-08-13,South,Atlanta,Elena,online,Gizmo,10,8.48,0.15,false
+SO-00439,2026-11-03,West,San Francisco,Grace,online,Widget,9,12.9,0,false
+SO-00440,2026-01-10,South,Austin,Hiro,online,Doohickey,2,40.62,0.05,false
+SO-00441,2026-03-20,South,Austin,Chloe,retail,Gadget,2,23.03,0,false
+SO-00442,2026-04-14,East,Philadelphia,Elena,online,Gadget,10,24.34,0.05,true
+SO-00443,2026-04-24,East,Philadelphia,Grace,wholesale,Widget,8,12.46,0,false
+SO-00444,2026-01-30,South,Austin,Ben,retail,Gizmo,5,8.38,0.1,false
+SO-00445,2026-09-30,Midwest,Kansas City,Grace,retail,Widget,4,12.59,0.1,false
+SO-00446,2026-11-23,South,Atlanta,Femi,retail,Gizmo,8,9.08,0.1,false
+SO-00447,2026-10-01,Midwest,Kansas City,Femi,wholesale,Sprocket,12,4.4,0.05,false
+SO-00448,2026-10-16,West,Seattle,Ana,retail,Gadget,8,23.66,0.05,false
+SO-00449,2026-11-02,East,Boston,Elena,wholesale,Gizmo,6,8.58,0,false
+SO-00450,2026-09-19,West,Seattle,Dev,online,Widget,3,12.05,0.1,false
+SO-00451,2026-06-03,East,Boston,Hiro,retail,Gizmo,4,8.95,0.05,false
+SO-00452,2026-10-23,East,New York,Grace,online,Gizmo,10,8.65,0,false
+SO-00453,2026-03-03,West,San Francisco,Chloe,wholesale,Gizmo,5,8.36,0,false
+SO-00454,2026-04-24,West,San Francisco,Ben,retail,Widget,7,13.09,0.1,false
+SO-00455,2026-05-29,Midwest,Minneapolis,Ben,online,Widget,8,12.59,0.05,false
+SO-00456,2026-08-11,West,San Francisco,Dev,online,Doohickey,4,39.94,0,false
+SO-00457,2026-05-17,Midwest,Chicago,Femi,wholesale,Gadget,2,24.41,0,false
+SO-00458,2026-01-13,South,Austin,Femi,online,Widget,8,12.65,0,false
+SO-00459,2026-02-13,East,Boston,Femi,online,Gizmo,10,9.12,0,false
+SO-00460,2026-02-26,South,Miami,Elena,online,Gadget,4,24.58,0.1,false
+SO-00461,2026-11-15,West,Seattle,Elena,retail,Gizmo,11,8.82,0,false
+SO-00462,2026-11-13,South,Atlanta,Ben,retail,Widget,3,11.96,0.15,true
+SO-00463,2026-11-29,Midwest,Chicago,Chloe,online,Widget,5,13.0,0.1,false
+SO-00464,2026-08-23,East,New York,Femi,wholesale,Widget,5,12.49,0,false
+SO-00465,2026-06-04,West,San Francisco,Elena,wholesale,Sprocket,5,4.3,0,false
+SO-00466,2026-06-24,Midwest,Kansas City,Dev,online,Gizmo,7,8.77,0.15,false
+SO-00467,2026-10-21,West,Seattle,Dev,online,Gadget,14,23.59,0.15,false
+SO-00468,2026-06-08,West,Seattle,Chloe,wholesale,Gadget,3,23.56,0.15,false
+SO-00469,2026-03-16,East,Philadelphia,Elena,wholesale,Doohickey,35,39.2,0.15,false
+SO-00470,2026-04-07,East,Boston,Dev,online,Widget,10,12.65,0.1,false
+SO-00471,2026-01-14,South,Miami,Femi,retail,Widget,3,12.5,0.15,false
+SO-00472,2026-07-18,Midwest,Minneapolis,Grace,online,Gadget,4,22.88,0,false
+SO-00473,2026-04-14,West,Portland,Grace,wholesale,Widget,40,12.73,0,false
+SO-00474,2026-11-08,Midwest,Chicago,Ben,online,Gizmo,14,8.83,0.15,false
+SO-00475,2026-01-22,West,Seattle,Dev,online,Gizmo,1,8.8,0.15,false
+SO-00476,2026-07-23,South,Miami,Chloe,online,Doohickey,3,39.68,0,false
+SO-00477,2026-11-27,Midwest,Minneapolis,Hiro,retail,Widget,7,12.85,0.05,true
+SO-00478,2026-08-21,West,San Francisco,Ben,online,Sprocket,6,4.33,0,false
+SO-00479,2026-08-19,South,Atlanta,Ana,retail,Widget,9,12.64,0.1,false
+SO-00480,2026-06-21,West,Portland,Chloe,online,Widget,1,12.4,0.05,false
+SO-00481,2026-03-09,West,Seattle,Hiro,retail,Widget,1,12.45,0.1,false
+SO-00482,2026-10-29,Midwest,Kansas City,Dev,online,Gadget,11,24.24,0,true
+SO-00483,2026-03-17,East,New York,Ben,online,Gizmo,1,8.9,0,true
+SO-00484,2026-08-02,West,San Francisco,Femi,online,Widget,10,12.59,0.05,false
+SO-00485,2026-02-17,South,Austin,Ben,wholesale,Gadget,10,24.82,0.05,false
+SO-00486,2026-05-21,South,Miami,Ben,retail,Gizmo,4,8.85,0.15,false
+SO-00487,2026-11-06,South,Miami,Hiro,wholesale,Gadget,9,25.03,0.1,false
+SO-00488,2026-04-03,West,San Francisco,Dev,wholesale,Gizmo,1,8.33,0,false
+SO-00489,2026-08-01,Midwest,Minneapolis,Ben,online,Widget,4,11.89,0,false
+SO-00490,2026-09-17,South,Austin,Chloe,online,Doohickey,6,39.36,0.1,false
+SO-00491,2026-06-23,Midwest,Minneapolis,Hiro,retail,Sprocket,3,4.24,0.1,false
+SO-00492,2026-07-31,East,Philadelphia,Femi,online,Doohickey,6,40.21,,false
+SO-00493,2026-07-01,East,Boston,Grace,online,Sprocket,1,4.18,0.1,false
+SO-00494,2026-03-01,South,Atlanta,Hiro,online,Gizmo,1,8.55,0,false
+SO-00495,2026-06-04,West,Portland,Ana,online,Gizmo,6,9.0,0,false
+SO-00496,2026-09-14,West,San Francisco,Chloe,wholesale,Widget,9,12.84,0,false
+SO-00497,2026-01-19,Midwest,Chicago,Femi,wholesale,Gadget,2,23.55,0.1,false
+SO-00498,2026-01-24,East,Boston,Femi,retail,Gizmo,5,8.33,0.15,false
+SO-00499,2026-05-27,South,Austin,Ben,retail,Gizmo,2,8.55,0,false
+SO-00500,2026-06-29,South,Miami,Hiro,wholesale,Widget,5,12.09,0,true
