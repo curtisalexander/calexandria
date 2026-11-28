@@ -23,9 +23,10 @@ Early. Today calx can:
   ripgrep's own crates, so they are as fast as `rg` and `fd`, skip hidden and
   `.gitignore`d files, and need nothing installed), `write`, `edit` (exact text
   replacement), and `shell` (bash, which is Git Bash on Windows, otherwise
-  PowerShell). `read`, `grep`, and `find` only read, so they run
-  without asking; calx asks before each `write`, `edit`, and `shell`, showing a
-  diff for edits; `-y` skips that.
+  PowerShell), and `fetch` (a web page, as Markdown). `read`, `grep`, and
+  `find` only read, so they run without asking; calx asks before each `write`,
+  `edit`, and `shell`, showing a diff for edits; `-y` skips that. `-y` never
+  covers `fetch`: see below.
 - **Two views.** *Marginalia*, the default, is plain scrolling output: each item
   is numbered in the left margin (`§16`), tool times are in the right margin,
   and a status line after each turn shows context use, cache hits, and which
@@ -139,6 +140,19 @@ following symlinks, but not inside `.git`. A rule for a program such as
 lists the rules and `calx rules --forget <N>` removes one. In the panel view,
 Ctrl-P lists this project's rules under Prefs: `d` removes one, Enter edits a
 shell rule's command, and the last row adds a shell rule.
+
+**Fetch and where data goes.** A web page is content someone else wrote, and
+a URL is a way out: a model that has read your files can put them in one. So
+`fetch` asks before each new host, even with `-y`; `a` allows that host for the
+session and `p` saves it for the project (`fetch from docs.rs`), exactly, not
+its subdomains. Once the conversation has read private data, the prompt says so
+and shows what the URL carries. The request is a bare HTTPS GET, with no
+cookies, logins, or headers the model picks. Addresses on this machine or a
+private network, such as a router or a cloud metadata address, are refused,
+checked on the addresses actually connected to. A redirect to another host is
+not followed but handed back to the model, so an allowed site's open redirect
+cannot pass your data to a host you did not allow. An extension that declares
+`egress` gets the same treatment from `-y` and the warning.
 
 Every conversation is saved to `~/.calx/sessions.db` (SQLite) after each turn,
 including what the tools read, so treat it as private as your files.

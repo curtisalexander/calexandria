@@ -26,7 +26,8 @@ never pip. It must run on Windows, macOS, and Linux.
   when a view needs more, add an event in the core rather than reaching into it.
 - `crates/calx-core/src/approvals.rs`: saved per-project approval rules, kept in
   the calx home, never in a project. Keep them narrow; a rule that matches a
-  command must reject shell syntax.
+  command must reject shell syntax. A tool that sends data out (egress, other
+  than the shell) is never approved by `-y`, and is allowed per destination.
 - `crates/calx-core/src/extensions.rs`: tools written as Python scripts in
   `~/.calx/extensions`, described by a `[tool.calx]` table in their uv inline
   metadata and run with `uv run` through `Environment::run_program`. Never load

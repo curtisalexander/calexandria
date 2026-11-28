@@ -54,6 +54,8 @@ pub struct Approval {
     /// What the call would change, such as a diff, when the tool can tell.
     pub preview: Option<String>,
     pub exposure: Exposure,
+    /// The legs this conversation had already opened, as [`Agent::opened`].
+    pub opened: Exposure,
     /// Text the user may rewrite before saying yes, such as a memory's.
     pub editable: Option<String>,
 }
@@ -267,6 +269,9 @@ impl Agent {
                 true,
             ),
             _ if skip => (SKIPPED.to_string(), true),
+            (Some(tool), Ok(args)) if let Err(e) = tool.check(&args) => {
+                (format!("Error: {e:#}"), true)
+            }
             (Some(tool), Ok(mut args)) => {
                 let field = tool.editable();
                 let editable = field.map(|f| args[f].as_str().unwrap_or_default().to_string());
@@ -277,6 +282,7 @@ impl Agent {
                         summary,
                         preview: tool.preview(&args),
                         exposure: tool.exposure(),
+                        opened: self.opened(),
                         editable,
                     })
                     .await

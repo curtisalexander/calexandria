@@ -4,6 +4,7 @@
 //! blocking anyway, and it keeps `Tool` usable as a trait object. Tools never
 //! touch the OS directly; they act through an [`Environment`].
 
+mod fetch;
 mod files;
 mod search;
 mod shell;
@@ -12,6 +13,8 @@ use std::sync::Arc;
 
 use anyhow::Result;
 use serde_json::Value;
+
+pub use fetch::{FETCH, host_of};
 
 use crate::environment::Environment;
 use crate::message::Exposure;
@@ -41,6 +44,11 @@ pub trait Tool: Send + Sync {
     fn editable(&self) -> Option<&'static str> {
         None
     }
+    /// Refuses a call before the user is asked about it, such as a URL
+    /// that would be refused anyway.
+    fn check(&self, _args: &Value) -> Result<()> {
+        Ok(())
+    }
     /// Which legs of the lethal trifecta this tool opens.
     fn exposure(&self) -> Exposure {
         Exposure::default()
@@ -55,7 +63,8 @@ pub struct Toolbox {
 }
 
 impl Toolbox {
-    /// The built-in tools: read, grep, find, write, edit, and shell, all acting in `env`.
+    /// The built-in tools: read, grep, find, write, edit, and shell, all acting
+    /// in `env`, and fetch.
     pub fn builtin(env: Arc<dyn Environment>) -> Self {
         Self {
             tools: vec![
@@ -65,6 +74,7 @@ impl Toolbox {
                 Arc::new(files::Write { env: env.clone() }),
                 Arc::new(files::Edit { env: env.clone() }),
                 Arc::new(shell::ShellTool { env }),
+                Arc::new(fetch::Fetch),
             ],
         }
     }

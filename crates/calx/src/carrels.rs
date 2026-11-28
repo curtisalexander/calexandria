@@ -9,8 +9,9 @@ use std::time::{Duration, Instant};
 
 use anyhow::Result;
 use calx_core::agent::{Agent, Answer, Approval, DECLINED, MAX_STEPS, SKIPPED};
-use calx_core::approvals::{Rule, Rules, always_asks};
+use calx_core::approvals::{Rule, Rules, session_key, warning, yes_covers};
 use calx_core::message::{Event, Exposure, Item, Usage};
+use calx_core::tools::FETCH;
 use crossterm::event::{
     DisableBracketedPaste, EnableBracketedPaste, Event as Input, EventStream, KeyCode, KeyEvent,
     KeyEventKind, KeyModifiers,
@@ -587,7 +588,8 @@ impl App {
             row.state = State::Waiting;
             row.preview = ask.preview.clone();
         }
-        if ask.preview.is_some() {
+        // A fetch's preview is where the request goes, not a diff.
+        if ask.preview.is_some() && ask.name != FETCH {
             self.side = Panel::Diff;
         }
         self.scroll = 0;
@@ -603,8 +605,8 @@ impl App {
 
     fn reply(&mut self, answer: Answer, always: bool) {
         if let Some((ask, tx)) = self.pending.take() {
-            if always {
-                self.always.insert(ask.name.clone());
+            if always && let Some(key) = session_key(&ask) {
+                self.always.insert(key);
             }
             if let Some(row) = self.row(ask.seq) {
                 row.state = State::Running;
@@ -617,7 +619,7 @@ impl App {
     fn pending_always_asks(&self) -> bool {
         self.pending
             .as_ref()
-            .is_some_and(|(ask, _)| always_asks(&ask.name))
+            .is_some_and(|(ask, _)| session_key(ask).is_none())
     }
 
     /// The rule `p` would save for the pending approval.
@@ -1004,8 +1006,13 @@ impl App {
                 if ask.editable.is_some() {
                     spans.extend([bold("e"), Span::raw(" edit first  ")]);
                 }
-                if !always_asks(&ask.name) {
-                    spans.extend([bold("a"), Span::raw(" always this session  ")]);
+                match session_key(ask) {
+                    Some(key) if key != ask.name => spans.extend([
+                        bold("a"),
+                        Span::raw(format!(" always {key} this session  ")),
+                    ]),
+                    Some(_) => spans.extend([bold("a"), Span::raw(" always this session  ")]),
+                    None => {}
                 }
                 if let Some(rule) = &rule {
                     spans.push(bold("p"));
@@ -1106,6 +1113,14 @@ impl App {
                     if waiting {
                         for l in row.preview.iter().flat_map(|p| p.lines()).take(12) {
                             lines.push(Line::from(vec![Span::raw("       "), diff_span(l)]));
+                        }
+                        if let Some((ask, _)) = &self.pending
+                            && let Some(warning) = warning(ask)
+                        {
+                            lines.push(Line::from(Span::styled(
+                                format!("       {warning}"),
+                                Style::new().fg(CLAY),
+                            )));
                         }
                         if let Some((ask, _)) = &self.pending
                             && self.show_why
@@ -1217,8 +1232,11 @@ impl App {
 
     /// The pending change, or else the latest one, then the earlier ones.
     fn diff_lines(&self) -> Vec<Line<'_>> {
-        let with_preview: Vec<&ToolRow> =
-            self.tools.iter().filter(|r| r.preview.is_some()).collect();
+        let with_preview: Vec<&ToolRow> = self
+            .tools
+            .iter()
+            .filter(|r| r.preview.is_some() && r.name != FETCH)
+            .collect();
         let Some(shown) = with_preview
             .iter()
             .find(|r| r.state == State::Waiting)
@@ -1536,7 +1554,7 @@ impl App {
                 if e.untrusted { "U" } else { "·" },
                 if e.egress { "E" } else { "·" }
             );
-            let policy = if self.yes {
+            let policy = if self.yes && yes_covers(name, *e) {
                 "runs (-y)".to_string()
             } else if !asks {
                 "runs".to_string()
@@ -2113,9 +2131,7 @@ async fn turn(
         let mut approve = async |ask: Approval| -> Answer {
             {
                 let a = app.borrow();
-                if !always_asks(&ask.name)
-                    && (a.yes || a.always.contains(&ask.name) || a.rules.allowing(&ask).is_some())
-                {
+                if a.rules.preapproves(&ask, a.yes, &a.always) {
                     return Answer::Yes;
                 }
             }
@@ -2215,6 +2231,7 @@ fn question(tool: &str) -> &'static str {
         "write" => "Write this file?",
         "shell" => "Run this command?",
         "remember" => "Save this memory?",
+        FETCH => "Fetch this page?",
         _ => "Run this tool?",
     }
 }

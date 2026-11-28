@@ -8,7 +8,7 @@ use std::io::{BufRead, IsTerminal, Write};
 
 use anyhow::Result;
 use calx_core::agent::{Agent, Answer, Approval, DECLINED, SKIPPED};
-use calx_core::approvals::{Rule, Rules, always_asks};
+use calx_core::approvals::{Rule, Rules, session_key, warning};
 use calx_core::message::Event;
 
 use tokio::sync::{Notify, mpsc};
@@ -295,14 +295,10 @@ impl Marginalia {
             let _ = out.flush();
         };
         let mut approve = async |ask: Approval| -> Answer {
-            let every_time = always_asks(&ask.name);
-            if !every_time
-                && (yes
-                    || always.borrow().contains(&ask.name)
-                    || rules.borrow().allowing(&ask).is_some())
-            {
+            if rules.borrow().preapproves(&ask, yes, &always.borrow()) {
                 return Answer::Yes;
             }
+            let key = session_key(&ask);
             let rule = Rule::suggest(rules.borrow().project(), &ask);
             let for_project = rule
                 .as_ref()
@@ -329,12 +325,20 @@ impl Marginalia {
                 "write" => "Write this file?",
                 "shell" => "Run this command?",
                 "remember" => "Save this memory?",
+                "fetch" => "Fetch this page?",
                 _ => "Run this tool?",
             };
-            let always_this = if every_time {
-                String::new()
-            } else {
-                format!("{BOLD}a{RESET} always this session  ")
+            if let Some(warning) = warning(&ask) {
+                for text in wrap(warning, width.saturating_sub(BODY.len() + 1)) {
+                    let _ = writeln!(out, "{BODY}{YELLOW}{text}{RESET}");
+                }
+            }
+            let always_this = match &key {
+                Some(key) if key != &ask.name => {
+                    format!("{BOLD}a{RESET} always {key} this session  ")
+                }
+                Some(_) => format!("{BOLD}a{RESET} always this session  "),
+                None => String::new(),
             };
             let edit_it = if ask.editable.is_some() {
                 format!("{BOLD}e{RESET} edit first  ")
@@ -361,8 +365,10 @@ impl Marginalia {
                 asking.set(false);
                 match answer.trim().to_lowercase().as_str() {
                     "y" | "yes" => return Answer::Yes,
-                    "a" | "always" if !every_time => {
-                        always.borrow_mut().insert(ask.name.clone());
+                    "a" | "always" if key.is_some() => {
+                        always
+                            .borrow_mut()
+                            .insert(key.clone().expect("checked above"));
                         return Answer::Yes;
                     }
                     "p" if rule.is_some() => {
