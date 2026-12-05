@@ -39,12 +39,23 @@ Early. Today calx can:
 
 ## Install
 
+Each release has prebuilt wheels for Windows (x64), macOS (Apple silicon and
+Intel), and Linux (x86_64 and arm64, glibc 2.28 or newer), so installing needs
+only uv:
+
 ```sh
-uv tool install git+https://github.com/curtisalexander/calexandria
+uv tool install calexandria --no-index \
+  --find-links https://github.com/curtisalexander/calexandria/releases/expanded_assets/v0.1.0
 ```
 
-From a checkout, `uv tool install .`; after pulling changes,
-`uv tool install --force .`. Building needs a Rust toolchain.
+Change the version at the end to upgrade, and add `--force`. To build from
+source instead, which needs a Rust toolchain:
+`uv tool install git+https://github.com/curtisalexander/calexandria`, or
+`uv tool install --force .` from a checkout.
+
+To release, set the version in `Cargo.toml`, then push a matching tag
+(`git tag v0.1.0 && git push origin v0.1.0`); the Release workflow builds the
+wheels and attaches them to a GitHub release.
 
 ## Use
 
