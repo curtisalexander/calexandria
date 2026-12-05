@@ -138,8 +138,8 @@ impl Http {
     }
 
     async fn json(&self, mut request: reqwest::RequestBuilder) -> Result<Value> {
-        if let Some(token) = self.auth.token().await? {
-            request = request.bearer_auth(token);
+        for (name, value) in self.auth.headers().await? {
+            request = request.header(name, value);
         }
         let response = request.header("accept", "application/json").send().await?;
         anyhow::ensure!(response.status().is_success(), "{}", response.status());
@@ -158,8 +158,8 @@ impl Http {
                 .post(&url)
                 .header("accept", "text/event-stream")
                 .json(body);
-            if let Some(token) = self.auth.token().await? {
-                request = request.bearer_auth(token);
+            for (name, value) in self.auth.headers().await? {
+                request = request.header(name, value);
             }
             let response = request
                 .send()

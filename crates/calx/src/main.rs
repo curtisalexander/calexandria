@@ -33,6 +33,9 @@ use calx_core::environment::{Environment, LocalEnvironment};
 use calx_core::gateway::{DEFAULT_PORT, GatewayAuth, GatewayConfig, PendingGatewayLogin};
 use calx_core::provider::{Api, Client, OPENAI_BASE_URL};
 use calx_core::session::Sessions;
+use calx_core::snowflake::{
+    Method, PendingSsoLogin, SnowflakeAuth, SnowflakeCredential, read_private_key,
+};
 use calx_core::tools::Toolbox;
 use clap::{Parser, Subcommand};
 use marginalia::one_line;
@@ -85,6 +88,17 @@ struct Cli {
     /// (`calx gateway login NAME`).
     #[arg(long, env = "CALX_GATEWAY", value_name = "NAME")]
     gateway: Option<String>,
+
+    /// Use Snowflake Cortex with the sign-in saved under this name
+    /// (`calx snowflake login NAME`). It speaks Chat Completions, at the
+    /// account's Cortex URL unless --base-url says otherwise.
+    #[arg(
+        long,
+        env = "CALX_SNOWFLAKE",
+        value_name = "NAME",
+        conflicts_with_all = ["key", "gateway"]
+    )]
+    snowflake: Option<String>,
 
     /// Run file edits and shell commands without asking first.
     #[arg(long, short = 'y')]
@@ -167,6 +181,29 @@ enum GatewayCommand {
 }
 
 #[derive(Subcommand)]
+enum SnowflakeCommand {
+    /// Sign in to a Snowflake account: with --key-file, by key pair;
+    /// without, by SSO in the browser. Later logins reuse its account and user.
+    Login {
+        name: String,
+        /// The account identifier, such as myorg-myaccount, or the account's URL.
+        #[arg(long)]
+        account: Option<String>,
+        /// Your Snowflake user name.
+        #[arg(long)]
+        user: Option<String>,
+        /// The PEM private key whose public key is set on your Snowflake
+        /// user. calx keeps an encrypted copy; it may be encrypted itself.
+        #[arg(long, value_name = "PATH")]
+        key_file: Option<std::path::PathBuf>,
+    },
+    /// List the Snowflake sign-ins.
+    List,
+    /// Remove a Snowflake sign-in.
+    Logout { name: String },
+}
+
+#[derive(Subcommand)]
 enum Command {
     /// Sign in with ChatGPT, so calx uses your ChatGPT plan.
     Login,
@@ -180,6 +217,9 @@ enum Command {
     /// Sign in to a company model gateway; its token is refreshed in the background.
     #[command(subcommand)]
     Gateway(GatewayCommand),
+    /// Sign in to Snowflake, to use the models of Snowflake Cortex.
+    #[command(subcommand)]
+    Snowflake(SnowflakeCommand),
     /// List what calx remembers, forget a memory, or search past sessions.
     Memory {
         /// Remove memory N, as numbered in the list.
@@ -208,6 +248,7 @@ async fn main() -> Result<()> {
         Some(Command::Sessions) => list_sessions(),
         Some(Command::Key(command)) => key(command),
         Some(Command::Gateway(command)) => gateway(command).await,
+        Some(Command::Snowflake(command)) => snowflake(command).await,
         Some(Command::Rules { forget }) => rules(forget),
         Some(Command::Extensions) => list_extensions(),
         Some(Command::Memory { forget, search }) => memory(forget, search),
@@ -331,6 +372,95 @@ async fn gateway(command: GatewayCommand) -> Result<()> {
     Ok(())
 }
 
+async fn snowflake(command: SnowflakeCommand) -> Result<()> {
+    let store = CredentialStore::open()?;
+    match command {
+        SnowflakeCommand::Login {
+            name,
+            account,
+            user,
+            key_file,
+        } => {
+            let saved = store.snowflake(&name)?;
+            if let Some(Method::KeyPair { .. }) = saved.as_ref().map(|c| &c.method)
+                && key_file.is_none()
+            {
+                anyhow::bail!(
+                    "{name} signs in with a key pair; pass --key-file to replace the key, \
+                     or run `calx snowflake logout {name}` first to switch to SSO"
+                );
+            }
+            let (account, user) = match (account, user, saved) {
+                (Some(account), Some(user), _) => (account, user),
+                (account, user, Some(saved)) => {
+                    (account.unwrap_or(saved.account), user.unwrap_or(saved.user))
+                }
+                _ => anyhow::bail!("the first login to {name} needs --account and --user"),
+            };
+            let credential = match key_file {
+                Some(path) => {
+                    let pem = std::fs::read_to_string(&path)
+                        .with_context(|| format!("could not read {}", path.display()))?;
+                    let key = read_private_key(&pem, || read_secret("Passphrase for the key: "))?;
+                    SnowflakeCredential::key_pair(&account, &user, &key)
+                }
+                None => {
+                    let pending = PendingSsoLogin::start(&account, &user).await?;
+                    let token = browser_sign_in(
+                        "Sign in to Snowflake",
+                        &pending.url,
+                        pending.wait_for_callback(),
+                        |line| pending.parse_pasted(line),
+                    )
+                    .await?;
+                    pending.finish(token).await?
+                }
+            };
+            store.set_snowflake(&name, Some(&credential))?;
+            println!(
+                "Signed in to {name}: {} as {}, {}.",
+                credential.server,
+                credential.user,
+                credential.describe()
+            );
+            if let Method::KeyPair { .. } = credential.method {
+                println!(
+                    "{DIM}Your Snowflake user's RSA_PUBLIC_KEY_FP (from DESC USER) must match that fingerprint.{RESET}"
+                );
+            }
+            println!(
+                "Use it with `calx --snowflake {name} -m <model>`, such as claude-sonnet-4-5."
+            );
+        }
+        SnowflakeCommand::List => {
+            let names = store.snowflake_names()?;
+            if names.is_empty() {
+                println!(
+                    "No Snowflake sign-ins. Add one with `calx snowflake login NAME --account ACCOUNT --user USER`."
+                );
+            }
+            for name in names {
+                let c = store.snowflake(&name)?.context("listed but missing")?;
+                println!(
+                    "{name}  {DIM}{} as {}, {}{RESET}",
+                    c.account,
+                    c.user,
+                    c.describe()
+                );
+            }
+        }
+        SnowflakeCommand::Logout { name } => {
+            anyhow::ensure!(
+                store.snowflake(&name)?.is_some(),
+                "there is no Snowflake sign-in named {name}"
+            );
+            store.set_snowflake(&name, None)?;
+            println!("Removed Snowflake sign-in {name}.");
+        }
+    }
+    Ok(())
+}
+
 fn logout() -> Result<()> {
     let store = CredentialStore::open()?;
     store.save(None)?;
@@ -428,6 +558,14 @@ fn client(
     cli: &Cli,
     saved: &settings::Settings,
 ) -> Result<(Client, String, Option<String>, String)> {
+    if let Some(name) = &cli.snowflake {
+        let auth = SnowflakeAuth::load(name, CredentialStore::open()?)?;
+        let base_url = cli
+            .base_url
+            .clone()
+            .unwrap_or_else(|| auth.base_url.clone());
+        return finish_client(cli, saved, Api::Chat, base_url, Auth::Snowflake(auth));
+    }
     let api = match cli.api {
         ApiArg::Responses => Api::Responses,
         ApiArg::Chat => Api::Chat,
@@ -460,6 +598,18 @@ fn client(
     } else {
         Auth::None
     };
+    finish_client(cli, saved, api, base_url, auth)
+}
+
+/// The client for a chosen server, with the model and effort from the flags,
+/// else those saved for that server.
+fn finish_client(
+    cli: &Cli,
+    saved: &settings::Settings,
+    api: Api,
+    base_url: String,
+    auth: Auth,
+) -> Result<(Client, String, Option<String>, String)> {
     let key = settings::server_key(
         match api {
             Api::Responses => "responses",

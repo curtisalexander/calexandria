@@ -19,6 +19,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::auth::Credential;
 use crate::gateway::GatewayCredential;
+use crate::snowflake::SnowflakeCredential;
 
 const KEYCHAIN_SERVICE: &str = "calexandria";
 const KEYCHAIN_ACCOUNT: &str = "auth-key";
@@ -37,6 +38,9 @@ struct Secrets {
     /// Gateway sign-ins by name (`calx gateway login`).
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     gateways: BTreeMap<String, GatewayCredential>,
+    /// Snowflake sign-ins by name (`calx snowflake login`).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    snowflake: BTreeMap<String, SnowflakeCredential>,
 }
 
 /// The file on disk: a nonce and the encrypted, serialized `Secrets`.
@@ -118,6 +122,30 @@ impl CredentialStore {
 
     pub fn gateway_names(&self) -> Result<Vec<String>> {
         Ok(self.load_secrets()?.gateways.into_keys().collect())
+    }
+
+    pub fn snowflake(&self, name: &str) -> Result<Option<SnowflakeCredential>> {
+        Ok(self.load_secrets()?.snowflake.remove(name))
+    }
+
+    /// Saves a Snowflake sign-in under `name`, or removes it with `None`.
+    pub fn set_snowflake(
+        &self,
+        name: &str,
+        credential: Option<&SnowflakeCredential>,
+    ) -> Result<()> {
+        self.update(|s| match credential {
+            Some(c) => {
+                s.snowflake.insert(name.to_string(), c.clone());
+            }
+            None => {
+                s.snowflake.remove(name);
+            }
+        })
+    }
+
+    pub fn snowflake_names(&self) -> Result<Vec<String>> {
+        Ok(self.load_secrets()?.snowflake.into_keys().collect())
     }
 
     fn load_secrets(&self) -> Result<Secrets> {

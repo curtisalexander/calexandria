@@ -19,6 +19,7 @@ use tokio::sync::{Mutex, mpsc};
 use url::Url;
 
 use crate::gateway::GatewayAuth;
+use crate::snowflake::SnowflakeAuth;
 pub use crate::store::CredentialStore;
 
 const DEFAULT_AUTH_BASE_URL: &str = "https://auth.openai.com";
@@ -338,9 +339,8 @@ fn html_escape(s: &str) -> String {
 /// Supplies an API key directly, instead of one saved with `calx key set`.
 pub const API_KEY_ENV: &str = "CALX_API_KEY";
 
-/// How requests to a model server authenticate. A company gateway's own
-/// sign-in will be another variant: anything that can hand out a current
-/// bearer token, and refresh it when the server rejects one.
+/// How requests to a model server authenticate: anything that can hand out
+/// current headers, and refresh them when the server rejects them.
 pub enum Auth {
     /// Sign in with ChatGPT (`calx login`).
     ChatGpt(ChatGptAuth),
@@ -348,18 +348,22 @@ pub enum Auth {
     Key { name: String, key: String },
     /// A company gateway's browser sign-in, kept fresh in the background.
     Gateway(Arc<GatewayAuth>),
+    /// Snowflake Cortex, with a key pair or SSO (`calx snowflake login`).
+    Snowflake(Arc<SnowflakeAuth>),
     /// No credentials, as for a model server on this machine.
     None,
 }
 
 impl Auth {
-    /// The bearer token to send, if any.
-    pub async fn token(&self) -> Result<Option<String>> {
+    /// The headers that authenticate a request, if any.
+    pub async fn headers(&self) -> Result<Vec<(&'static str, String)>> {
+        let bearer = |token: String| vec![("authorization", format!("Bearer {token}"))];
         Ok(match self {
-            Auth::ChatGpt(auth) => Some(auth.access_token().await?),
-            Auth::Key { key, .. } => Some(key.clone()),
-            Auth::Gateway(auth) => Some(auth.access_token().await?),
-            Auth::None => None,
+            Auth::ChatGpt(auth) => bearer(auth.access_token().await?),
+            Auth::Key { key, .. } => bearer(key.clone()),
+            Auth::Gateway(auth) => bearer(auth.access_token().await?),
+            Auth::Snowflake(auth) => auth.headers().await?,
+            Auth::None => Vec::new(),
         })
     }
 
@@ -369,6 +373,7 @@ impl Auth {
         match self {
             Auth::ChatGpt(auth) => auth.refresh().await.map(|()| true),
             Auth::Gateway(auth) => auth.refresh().await.map(|()| true),
+            Auth::Snowflake(auth) => auth.refresh().await.map(|()| true),
             Auth::Key { .. } | Auth::None => Ok(false),
         }
     }
@@ -379,6 +384,7 @@ impl Auth {
             Auth::ChatGpt(_) => "ChatGPT sign-in".into(),
             Auth::Key { name, .. } => format!("key {name}"),
             Auth::Gateway(auth) => format!("gateway {}", auth.name),
+            Auth::Snowflake(auth) => format!("snowflake {}", auth.name),
             Auth::None => "no key".into(),
         }
     }

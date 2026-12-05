@@ -14,6 +14,8 @@ never pip. It must run on Windows, macOS, and Linux.
   Completions (`chat.rs`). How a request authenticates is `Auth` in `auth.rs`;
   a new sign-in is a new `Auth` variant. `gateway.rs` is the company gateway's
   browser sign-in, a configurable OAuth flow mocked until the real one is known.
+  `snowflake.rs` signs in to Snowflake Cortex, by key-pair JWT or the drivers'
+  browser SSO, which is undocumented and follows snowflake-connector-python.
 - `crates/calx-core/src/agent.rs`: the agent loop. Tools live in `tools/` and
   implement the `Tool` trait.
 - `crates/calx-core/src/environment.rs`: where tools act. Tools must do all file

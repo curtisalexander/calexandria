@@ -91,6 +91,32 @@ exchanges again before each one expires, keeping the gateway's new refresh
 token when it rotates one. Later logins reuse the saved URLs. Over SSH, paste
 the URL the browser ends on, as with `calx login`.
 
+### Snowflake Cortex
+
+`calx snowflake login NAME` signs in to a Snowflake account so calx can use the
+models of Snowflake Cortex through its Chat Completions endpoint
+(`https://<account>.snowflakecomputing.com/api/v2/cortex/v1`). Your role needs
+`SNOWFLAKE.CORTEX_USER` or `SNOWFLAKE.CORTEX_REST_API_USER`.
+
+```sh
+# Key pair: the PEM private key whose public key is set on your user
+# (PKCS#8, encrypted PKCS#8, which asks for its passphrase, or PKCS#1).
+calx snowflake login work --account myorg-myaccount --user JDOE --key-file ~/.ssh/rsa_key.p8
+# SSO in the browser, as the drivers' externalbrowser authenticator does.
+calx snowflake login work --account myorg-myaccount --user jdoe@example.com
+calx --snowflake work -m claude-sonnet-4-5
+calx snowflake list              # `calx snowflake logout NAME` removes one
+```
+
+With a key pair, calx keeps an encrypted copy of the key and signs a JWT,
+good for under an hour, whenever it needs one; `login` prints the key's
+fingerprint, which must match `RSA_PUBLIC_KEY_FP` in `DESC USER`. With SSO,
+Snowflake hands back a session token, renewed with its master token for
+about four hours, then with an ID token if the account allows caching one;
+after that, run `login` again. The SSO endpoints are the ones Snowflake's
+drivers use, not a documented API. `--account` takes the account identifier
+or the account's URL; later logins reuse the saved account and user.
+
 In fish, set defaults once with `set -Ux CALX_API chat`, `set -Ux CALX_BASE_URL
 http://localhost:11434/v1`, and `set -Ux CALX_MODEL qwen3:8b`; in bash or
 PowerShell, export the same variables. Chat Completions keeps no reasoning
@@ -228,6 +254,7 @@ than about 270k, so a small local model compacts before it overflows.
 | API | `--api` | `CALX_API` | `responses` (or `chat`) |
 | Server base URL | `--base-url` | `CALX_BASE_URL` | `https://api.openai.com/v1` (Responses only) |
 | Gateway sign-in to use | `--gateway` | `CALX_GATEWAY` | |
+| Snowflake sign-in to use | `--snowflake` | `CALX_SNOWFLAKE` | |
 | Saved API key to use | `--key` | `CALX_KEY` | ChatGPT sign-in (Responses), none (chat) |
 | An API key directly, hidden from commands | | `CALX_API_KEY` | |
 | Typing while calx works | `--while-busy` | `CALX_WHILE_BUSY` | `steer` (or `queue`, `stop`) |

@@ -15,6 +15,7 @@ pub mod message;
 pub mod provider;
 pub mod responses;
 pub mod session;
+pub mod snowflake;
 mod sse;
 pub mod store;
 pub mod tools;
